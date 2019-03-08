@@ -5,17 +5,19 @@ using UnityEngine;
 
 public class Node:IComparable
 {
-    public int Gcost;//distance from start to current
-    public int Hcost;//distance from current to final
-    public int Fcost;//Fcost = Gcost + Hcost
+    public float Gcost;//distance from start to current
+    public float Hcost;//distance from current to final
+    public float Fcost;//Fcost = Gcost + Hcost
     public Node parent;
-    private bool isObstacle;
-    public Node(bool _isobstacle = false)
+    public bool isObstacle;
+    public Vector3 position;
+    public Node(Vector3 _pos,bool _isobstacle = false)
     {
-        Gcost = 1;
-        Hcost = 0;
+        Gcost = 1f;
+        Hcost = 0f;
         parent = null;
         isObstacle = _isobstacle;
+        position = _pos;
     }
     /// <summary>
     /// Sort an Array by Fcost

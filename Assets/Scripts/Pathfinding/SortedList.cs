@@ -9,7 +9,7 @@ public class SortedList
     {
         get { return list.Count; }
     }
-    public void Push(Node _node)
+    public void Add(Node _node)
     {
         list.Add(_node);
         list.Sort();
@@ -26,5 +26,13 @@ public class SortedList
     public Node GetNode(int index)
     {
         return (Node)list[index];
+    }
+    public Node First()
+    {
+        if (list.Count > 0)
+        {
+            return (Node)list[0];
+        }
+        return null;
     }
 }
