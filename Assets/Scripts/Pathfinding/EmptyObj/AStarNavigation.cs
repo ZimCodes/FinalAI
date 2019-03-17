@@ -9,20 +9,18 @@ public class AStarNavigation : MonoBehaviour
 
     public ArrayList pathArray;
 
-    //GameObject objStartCube, objEndCube;
-
     private float currentTime = 0.0f;
     public float intervalTime = 1.0f; //Interval time between path finding
+    public float Speed = 1.0f;
     public Color pathColor = Color.yellow;
+    private int curPathindex;
     // Use this for initialization
     void Start()
     {
-        //objStartCube = GameObject.FindGameObjectWithTag("Start");
-        //objEndCube = GameObject.FindGameObjectWithTag("End");
-
         //AStar Calculated Path
         pathArray = new ArrayList();
         FindPath();
+        curPathindex = 0;//init
     }
 
     // Update is called once per frame
@@ -36,16 +34,11 @@ public class AStarNavigation : MonoBehaviour
             currentTime = 0.0f;
             FindPath();
         }
+        
     }
 
     void FindPath()
     {
-        //startPos = objStartCube.transform;
-        //goalPos = objEndCube.transform;
-
-        //Assign StartNode and Goal Node
-        //startNode = new Node(GridManager.Instance.GetGridTileCenter(GridManager.Instance.GetGridIndex(startPos.position)));
-        //goalNode = new Node(GridManager.Instance.GetGridTileCenter(GridManager.Instance.GetGridIndex(goalPos.position)));
         startNode = GetNodeForGrid(startPos.position);
         goalNode = GetNodeForGrid(goalPos.position);
 
@@ -53,10 +46,11 @@ public class AStarNavigation : MonoBehaviour
     }
     private Node GetNodeForGrid(Vector3 _pos)
     {
-        return new Node(GridManager.Instance.GetGridTileCenter(GridManager.Instance.GetGridIndex(_pos))); ;
+        return new Node(GridManager.Instance.GetGridTileCenter(GridManager.Instance.GetGridIndex(_pos)));
     }
     void OnDrawGizmos()
     {
+        Debug.DrawLine(this.transform.position, this.transform.position + this.transform.forward * 3, Color.red);
         if (pathArray == null)
             return;
 
@@ -73,5 +67,6 @@ public class AStarNavigation : MonoBehaviour
                 }
             };
         }
+        
     }
 }
