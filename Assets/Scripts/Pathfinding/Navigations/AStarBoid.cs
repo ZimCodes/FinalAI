@@ -2,16 +2,15 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AStarOrigin : MonoBehaviour
+public class AStarBoid : MonoBehaviour
 {
-    private BoidOrigin boidOrigin;
     private Transform startPos;
     [Tooltip("The object to reach")]
     public Transform goalPos;
     private Node startNode, goalNode;
     [HideInInspector]
     public float Speed;
-
+    private float initialSpeed;
     public ArrayList pathArray;
     //Time
     private float currentTime = 0.0f;
@@ -22,12 +21,14 @@ public class AStarOrigin : MonoBehaviour
     public Color nodeColor = Color.magenta;
 
     private int curPathindex;
-    //private int prevPathCount = 0;
     [HideInInspector]
     public bool isStopped = false;//stops the path follow, but keeps pathfinding
     [HideInInspector]
     public bool reachedGoal = false;//reached goal
     public bool showDebug = false;
+    Boid boidStats;
+    BoidOrigin boidOriginStats;
+    Animator anim;//Debug purpose only(Can delete if want)
     // Use this for initialization
     void Start()
     {
@@ -35,13 +36,14 @@ public class AStarOrigin : MonoBehaviour
         pathArray = new ArrayList();
         startPos = this.transform;
         FindPath();
-        //Set previous path count
-        //prevPathCount = pathArray.Count;
         curPathindex = 0;//init
-        this.intervalTime = goalPos.GetComponent<AStarNavigation>().intervalTime;
-        this.Speed = goalPos.GetComponent<AStarNavigation>().Speed;
-        //flock origin ref
-        boidOrigin = this.GetComponent<BoidOrigin>();
+
+        this.intervalTime = goalPos.GetComponent<AStarOrigin>().intervalTime;//set interval time to equal Flock origin's interval astar time
+        this.Speed = goalPos.GetComponent<AStarOrigin>().Speed;//set speed to equal to flock origin's speed
+        boidStats = this.GetComponent<Boid>();
+        this.initialSpeed = this.Speed;//save regular speed
+        boidOriginStats = goalPos.GetComponent<BoidOrigin>();
+        
     }
 
     // Update is called once per frame
@@ -51,6 +53,14 @@ public class AStarOrigin : MonoBehaviour
         RefreshPathTimer();
         if (!isStopped)
         {
+            if (boidStats.isWithinOrigin)
+            {
+                Speed = initialSpeed;
+            }
+            else
+            {
+                Speed = this.initialSpeed + boidOriginStats.astarSpeedAdjust;
+            }
             //Check if current index is within the bounds of the pathArray
             if (curPathindex < pathArray.Count)
             {
@@ -72,7 +82,7 @@ public class AStarOrigin : MonoBehaviour
             {
                 Debug.Log("RESET!");
             }
-            
+
             ResetPathfinding();
         }
     }
@@ -126,17 +136,12 @@ public class AStarOrigin : MonoBehaviour
         //  if curPathIndex < pathArray.Count then curNode = (Vector3)pathArray[curPathindex];
         //  else curNode = Vector3.zero;
         Vector3 curNodeVector = (curPathindex < pathArray.Count) ? (Vector3)pathArray[curPathindex] : Vector3.zero;
-        //if (prevPathCount != pathArray.Count)
-        //{
-        //    prevPathCount = pathArray.Count;
-        //    curPathindex--;
-        //}
         //Check if array or current node is null
         if (pathArray == null || curNodeVector == Vector3.zero)
         {
             return;
         }
-        else if (curNodeVector == goalPos.position && Vector3.Distance(this.transform.position, goalPos.position) < boidOrigin.distanceFromLeader || Vector3.Distance(this.transform.position, goalPos.position) < boidOrigin.distanceFromLeader)
+        else if (curNodeVector == goalPos.position && Vector3.Distance(this.transform.position, goalPos.position) < BoidOrigin.innerOriginRadius || Vector3.Distance(this.transform.position, goalPos.position) < BoidOrigin.innerOriginRadius)
         {
             if (!reachedGoal)
             {
@@ -150,7 +155,7 @@ public class AStarOrigin : MonoBehaviour
         }
         else if (Vector3.Distance(this.transform.position, curNodeVector) < this.nodeRadius)
         {
-            
+
             //Check if current node reached the goal
             if (curNodeVector == goalPos.position)
             {
@@ -161,7 +166,7 @@ public class AStarOrigin : MonoBehaviour
                 if (showDebug)
                 {
                     Debug.Log("Goal Reached!");
-                }  
+                }
                 return;
             }
             curPathindex++;
@@ -201,14 +206,17 @@ public class AStarOrigin : MonoBehaviour
     {
         //reset refresh timer
         currentTime = 0.0f;
-        //prevPathCount = pathArray.Count;
         //Generate new A* path
         FindPath();
     }
     #region Debug
+    private void OnValidate()
+    {
+        anim = this.GetComponent<Animator>();
+    }
     void OnDrawGizmos()
     {
-        if (showDebug)
+        if (showDebug && anim.GetBool("IsObstacleDetected"))
         {
             if (pathArray == null)
                 return;
@@ -230,8 +238,8 @@ public class AStarOrigin : MonoBehaviour
                 };
             }
         }
-        
-        
+
+
     }
     #endregion
 }
