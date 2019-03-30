@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 [CustomEditor(typeof(GovForceFSM))]
-public class FOVHandle : Editor
+public class GovForceFOVHandle : Editor
 {
     GovForceFSM GovForce;
     private void OnEnable()

@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GovForceFOV 
+public class FieldOfView 
 {
     private float sightDistance;
     private float fieldOfView;
     private LayerMask ignoreRayLayer;//all objects within IgnoreRaycast will be ignored
     private List<GameObject> visibleTargets;
-    public GovForceFOV(float _fov,float _radius)
+    public FieldOfView(float _fov,float _radius)
     {
         visibleTargets = new List<GameObject>();
         fieldOfView = _fov;
@@ -62,7 +62,7 @@ public class GovForceFOV
         FieldOfVision(_transform);
         for (int i = 0;i < visibleTargets.Count; i++)
         {
-            Aspect targetAspect = visibleTargets[i].GetComponent<Aspect>();
+            SightTouchAspect targetAspect = visibleTargets[i].GetComponent<SightTouchAspect>();
             //Check if visible object has aspect script 
             if (targetAspect != null)
             {
