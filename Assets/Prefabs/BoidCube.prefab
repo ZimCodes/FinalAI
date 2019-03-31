@@ -348,7 +348,7 @@ GameObject:
   - component: {fileID: 1375866248353933248}
   - component: {fileID: 6948546622224439171}
   m_Layer: 0
-  m_Name: BoidCube (1)
+  m_Name: BoidCube
   m_TagString: Boid
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

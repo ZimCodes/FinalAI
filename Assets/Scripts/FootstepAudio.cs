@@ -1,12 +1,14 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
-public class GovForceAudio : MonoBehaviour
+[RequireComponent(typeof(AudioSource))]
+public class FootstepAudio : MonoBehaviour
 {
     [Tooltip("Sets the maximum sound radius. Also sets the audioSource min distance to this number")]
-    public float maxSoundRadius = 1f;
+    public float maxSoundRadius = 10f;
     private float distToRadius = 0;//Distance to reach from 0 to 1(max sound radius)
+    [Tooltip("The hearing aspect of this object")]
+    public Aspect.AspectName hearAspect = Aspect.AspectName.GovForce;
     public bool showDebug = false;
 
     private AStarNavigation astar;
@@ -20,7 +22,8 @@ public class GovForceAudio : MonoBehaviour
 
         astar = this.GetComponent<AStarNavigation>();
         audio = this.GetComponent<AudioSource>();
-        this.GetComponent<AudioSource>().minDistance = maxSoundRadius;
+        audio.loop = true;
+        audio.minDistance = maxSoundRadius;
     }
 
     // Update is called once per frame
@@ -43,7 +46,7 @@ public class GovForceAudio : MonoBehaviour
 
         //set hearing aspect to GovForce
         soundObj.AddComponent<HearAspect>();
-        soundObj.GetComponent<HearAspect>().aspect = Aspect.AspectName.GovForce;
+        soundObj.GetComponent<HearAspect>().aspect = hearAspect;
     }
     /// <summary>
     /// Plays the sound depending on if astar goal is reached
