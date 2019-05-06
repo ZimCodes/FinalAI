@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7261178915173176912}
   - component: {fileID: 7261178915173176913}
   m_Layer: 0
-  m_Name: Test_Cube
+  m_Name: Poop_Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
